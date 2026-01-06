@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUMP PROJECT // Community Built</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --green: #00ff41;
+            --cyan: #00d4ff;
+            --amber: #ffb000;
+            --red: #ff0040;
+            --purple: #b967ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg);
+            color: var(--green);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* CRT Effect */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 255, 65, 0.03) 2px,
+                rgba(0, 255, 65, 0.03) 4px
+            );
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--green);
+            margin-bottom: 4rem;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 700;
+            text-shadow: 0 0 10px var(--green), 0 0 20px var(--green);
+            margin-bottom: 1rem;
+        }
+
+        .tagline {
+            color: var(--cyan);
+            font-size: 1rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 4rem;
+        }
+
+        h2 {
+            color: var(--cyan);
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--cyan);
+            display: inline-block;
+        }
+
+        /* Features Grid - THIS IS WHERE CONTRIBUTORS ADD THINGS */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(180deg, #0f0f0f 0%, #0a0a0a 100%);
+            border: 1px solid var(--green);
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .feature-card h3 {
+            color: var(--amber);
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: var(--green);
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        .feature-card .author {
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            color: var(--purple);
+        }
+
+        /* Empty slot for new contributions */
+        .feature-card.empty {
+            border-style: dashed;
+            opacity: 0.5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 150px;
+        }
+
+        .feature-card.empty:hover {
+            opacity: 1;
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            padding: 2rem;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 65, 0.1), transparent);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            color: var(--green);
+            text-shadow: 0 0 10px var(--green);
+        }
+
+        .stat-label {
+            color: var(--cyan);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Contributors Wall */
+        .contributors-wall {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .contributor {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--purple);
+            font-size: 0.85rem;
+        }
+
+        .contributor:hover {
+            background: var(--purple);
+            color: var(--bg);
+        }
+
+        /* CTA */
+        .cta {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(180deg, transparent, rgba(0, 255, 65, 0.05));
+            border: 1px solid var(--green);
+            margin-top: 4rem;
+        }
+
+        .cta h2 {
+            display: block;
+            border: none;
+            margin-bottom: 1rem;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border: 2px solid var(--green);
+            color: var(--green);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            background: var(--green);
+            color: var(--bg);
+            box-shadow: 0 0 20px var(--green);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--green);
+            margin-top: 4rem;
+            font-size: 0.75rem;
+            color: var(--green);
+            opacity: 0.5;
+        }
+
+        /* Blinking cursor */
+        .blink {
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">$ PUMP_PROJECT<span class="blink">_</span></div>
+            <p class="tagline">Community Built • Contributor Owned</p>
+        </header>
+
+        <!-- STATS - Update these as project grows -->
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value">0</div>
+                <div class="stat-label">Contributors</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">0</div>
+                <div class="stat-label">PRs Merged</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">0</div>
+                <div class="stat-label">SOL Distributed</div>
+            </div>
+        </div>
+
+        <!-- FEATURES SECTION - CONTRIBUTORS ADD FEATURES HERE -->
+        <section>
+            <h2>// Features</h2>
+            <div class="features-grid">
+                
+                <!-- EXAMPLE FEATURE - Contributors add more like this -->
+                <div class="feature-card">
+                    <h3>[TEMPLATE]</h3>
+                    <p>This is an example feature card. Fork the repo, add your own feature, and submit a PR to earn rewards!</p>
+                    <div class="author">Added by: @example_user</div>
+                </div>
+
+                <!-- EMPTY SLOTS - Replace these with actual features -->
+                <div class="feature-card empty">
+                    <span style="color: var(--amber);">+</span>
+                    <span style="font-size: 0.8rem; margin-top: 0.5rem;">YOUR FEATURE HERE</span>
+                </div>
+
+                <div class="feature-card empty">
+                    <span style="color: var(--amber);">+</span>
+                    <span style="font-size: 0.8rem; margin-top: 0.5rem;">YOUR FEATURE HERE</span>
+                </div>
+
+                <div class="feature-card empty">
+                    <span style="color: var(--amber);">+</span>
+                    <span style="font-size: 0.8rem; margin-top: 0.5rem;">YOUR FEATURE HERE</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONTRIBUTORS WALL -->
+        <section>
+            <h2>// Contributors</h2>
+            <div class="contributors-wall">
+                <!-- Contributors will be listed here -->
+                <div class="contributor">@your_name_here</div>
+            </div>
+        </section>
+
+        <!-- TOOLS/UTILITIES SECTION -->
+        <section>
+            <h2>// Tools & Utilities</h2>
+            <div class="features-grid">
+                
+                <div class="feature-card empty">
+                    <span style="color: var(--amber);">+</span>
+                    <span style="font-size: 0.8rem; margin-top: 0.5rem;">ADD A TOOL</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <div class="cta">
+            <h2>Want to Earn?</h2>
+            <p>Contribute code, get rewarded with dev fees from the $PUMP token.</p>
+            <p style="color: var(--cyan); margin-top: 1rem; font-size: 0.85rem;">
+                Every merged PR earns you a share of the daily fee distribution.
+            </p>
+            <a href="https://github.com/YOUR_USERNAME/pump-project-site" class="cta-btn">Fork & Contribute →</a>
+        </div>
+
+        <footer>
+            <p>PUMP PROJECT // Built by the community, for the community</p>
+            <p style="margin-top: 0.5rem;">Powered by Solana • Helius • Pump.fun</p>
+        </footer>
+    </div>
+</body>
+</html>
+
